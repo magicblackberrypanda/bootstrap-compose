@@ -24,7 +24,7 @@ services:
       - caddy_data:/data
       - caddy_config:/config
     networks:
-      - proxy
+      - reverse-proxy
     security_opt:
       - no-new-privileges:true
     cap_drop:
@@ -36,8 +36,9 @@ services:
       - /tmp
 
 networks:
-  caddy-proxy:
-    external: true
+  reverse-proxy:
+    name: reverse-proxy
+    driver: bridge
 
 volumes:
   caddy_data:
