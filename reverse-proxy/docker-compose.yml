@@ -1,0 +1,44 @@
+# Docker Compose for service created at 2026-12-08 21:20:14
+services:
+  caddy:
+    build:
+      context: .
+      args:
+        CADDY_VERSION: "2.10.2"
+    image: local/caddy-cloudflare:2.10.2
+    restart: unless-stopped
+    ports:
+      - "80:80/tcp"
+      - "443:443/tcp"
+#      - "443:443/udp" # Optional HTTP/3
+    environment:
+      CLOUDFLARE_API_TOKEN: ${CLOUDFLARE_API_TOKEN:?Add this as a Dockhand stack secret}
+      CLOUDFLARE_RENEWAL_EMAIL: ${CLOUDFLARE_RENEWAL_EMAIL:?Add this as a Dockhand stack secret}
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+    volumes:  
+      - ${REVERSE-PROXY_CONFIG_REMOTE}/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ${REVERSE-PROXY_CONFIG_REMOTE}/sites:/etc/caddy/sites:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - proxy
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_BIND_SERVICE
+    read_only: true
+    tmpfs:
+      - /tmp
+
+networks:
+  caddy-proxy:
+    external: true
+
+volumes:
+  caddy_data:
+  caddy_config:

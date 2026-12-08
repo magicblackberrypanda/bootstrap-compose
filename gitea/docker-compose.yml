@@ -1,0 +1,16 @@
+services:
+  server:
+    image: docker.gitea.com/gitea:latest
+    container_name: gitea
+    environment:
+      - USER_UID=1001
+      - USER_GID=1001
+      - GITEA__metrics__ENABLED=true
+    restart: always
+    volumes:
+      - ${DATA_PATH}:/data
+      - /etc/timezone:/etc/timezone:ro
+      - /etc/localtime:/etc/localtime:ro
+    ports:
+      - "${SVC_PORT_1}:3000"
+      - "${SVC_PORT_2}:22"
