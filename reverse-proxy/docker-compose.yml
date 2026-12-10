@@ -9,6 +9,7 @@ services:
     ports:
       - "80:80/tcp"
       - "443:443/tcp"
+      - "2019:2019/tcp"
 #      - "443:443/udp" # Optional HTTP/3
     environment:
       CLOUDFLARE_API_TOKEN: ${CLOUDFLARE_API_TOKEN:?Add this as a Dockhand stack secret}
